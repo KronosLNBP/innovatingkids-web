@@ -764,3 +764,20 @@ button.hw-card:hover:not(:disabled) { transform: translateY(-3px); border-color:
 .is-criaturas .dt-name { color: #6A1B9A; }
 .is-criaturas #dt-help { background: #6A1B9A; border-color: #6A1B9A; }
 .is-criaturas .dt-avatar { background: #F3E5F5; }
+/* Agentes de IA (Ciudad digital) */
+.is-ia .game-hero { background-color: #10203B; background-image: linear-gradient(rgba(77, 208, 225, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(77, 208, 225, .1) 1px, transparent 1px), linear-gradient(160deg, #1A2F55, #0B1730); background-size: 32px 32px, 32px 32px, auto; }
+.is-ia .gm-app { box-shadow: 0 0 0 4px #4DD0E1, 0 24px 60px rgba(11, 37, 69, .28); }
+.gm-canvas-wrap[data-world="ia"] { background: #1E2A47; }
+.is-ia .dt-name { color: #5E35B1; }
+.is-ia #dt-help { background: #5E35B1; border-color: #5E35B1; }
+.is-ia .dt-avatar { background: #E0F7FA; }
+/* Ciclo del agente (agentes-ia.html) */
+.agente-ciclo { padding: 48px 0 8px; }
+.agente-ciclo .h2 { margin: 0 0 8px; }
+.agente-ciclo-lead { margin: 0 0 24px; color: var(--muted); font-size: 18px; max-width: 760px; }
+.agente-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; counter-reset: ap; }
+.agente-pasos li { counter-increment: ap; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 16px; min-width: 0; }
+.agente-pasos li::before { content: counter(ap); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #10203B; color: #4DD0E1; font-weight: 800; margin-bottom: 8px; }
+.agente-pasos strong { display: block; font-size: 18px; color: var(--navy); margin-bottom: 4px; }
+.agente-pasos span { color: var(--muted); font-size: 15px; }
+.agente-nota { margin: 16px 0 0; padding: 14px 18px; border-radius: 16px; background: #FFF4C7; color: var(--navy); font-size: 16px; }

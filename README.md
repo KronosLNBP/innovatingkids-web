@@ -148,3 +148,10 @@ y entra a http://localhost:8000.
 En el panel (pestaña Cursos), el botón «Agregar módulos y guías sugeridos» llena los cursos que todavía no tienen
 módulos y agrega a sus materiales la guía del alumno (`guia.html?curso=ID`, solo para alumnos con sesión) y los temarios en PDF.
 Los cursos que ya tienen módulos no se modifican.
+
+## Clase "Agentes de IA" (agentes-ia.html)
+
+Clase de 45 minutos, solo para alumnos con sesión: 9 misiones (5 con bloques y 4 con código estilo Python) en el mundo
+"Ciudad digital", con Byte, el robot agente, y Nova, la tutora virtual. Enseña el ciclo de un agente de IA
+(objetivo, plan, datos, herramientas, percibir, decidir, actuar y supervisión humana). Niveles en `js/ia-niveles.js`;
+el progreso se guarda como juego `agentes-ia` y aparece en "Mis niveles" y en el panel.

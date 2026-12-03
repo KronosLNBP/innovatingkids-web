@@ -14,6 +14,7 @@
     final: '¡Completaste la clase! Gracias por tu ayuda, guardián.',
     code: { attack: 'rugir', ifEnemy: 'hay_raptor_enfrente', untilGoal: 'en_el_nido' }
   }, (CFG && CFG.tutor) || {});
+  function cap(t) { t = String(t); return t.charAt(0).toUpperCase() + t.slice(1); }
   var zone = document.querySelector('.gm-mapzone'), app = document.querySelector('.gm-app');
   if (!API || !CFG || !zone || !app) return;
   var sfx = function (n) { if (window.IKAudio) window.IKAudio.play(n); };
@@ -334,10 +335,10 @@
       markLine(0);
       var where = d.id ? (isCode() ? (idLine[d.id] ? ' Revisa la línea ' + idLine[d.id] + ', la que parpadea.' : '') : ' Mira el bloque que parpadea.') : '';
       var why = {
-        choque: rnd(['¡Ouch! ' + T.heroe + ' chocó con ' + T.obstaculo + '. Cuenta otra vez los cuadritos.', '¡Pum! Ahí hay un obstáculo. Revisa hacia dónde se mueve ' + T.heroe + '.']) + where,
+        choque: rnd(['¡Ouch! ' + cap(T.heroe) + ' chocó con ' + T.obstaculo + '. Cuenta otra vez los cuadritos.', '¡Pum! Ahí hay un obstáculo. Revisa hacia dónde se mueve ' + T.heroe + '.']) + where,
         enemigo: '¡Un ' + T.enemigo + ' está en el camino! Usa ' + (isCode() ? T.code.attack + '()' : '"' + T.accion + '"') + ' cuando lo tengas enfrente.' + where,
         gemas: '¡Llegaste al ' + T.meta + ', pero te faltó ' + (d.left === 1 ? 'un ' + T.item : d.left + ' ' + T.items) + '! Pasa por encima de todos.',
-        corto: T.heroe + ' se quedó a medio camino. ¡Te faltan instrucciones después ' + (isCode() ? 'de la última línea' : 'del bloque que parpadea') + '!'
+        corto: cap(T.heroe) + ' se quedó a medio camino. ¡Te faltan instrucciones después ' + (isCode() ? 'de la última línea' : 'del bloque que parpadea') + '!'
       }[d.kind] || 'Casi lo logras. Revisa tu programa.';
       if (d.kind === 'enemigo' && !isCode()) API.flashPalette(['attack']);
       if (isCode() && d.id && idLine[d.id]) markLine(idLine[d.id], 'is-error is-blink');

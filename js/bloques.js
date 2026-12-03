@@ -220,9 +220,9 @@
   };
   var SHORT = { right: 'derecha', left: 'izquierda', up: 'arriba', down: 'abajo', attack: 'atacar', repeat: 'repetir',
     ifEnemy: 'si enemigo', untilGoal: 'hasta la meta', ifPath: 'si hay camino', defFn: 'definir truco', callFn: 'hacer truco' };
-  var SHORT_WORLD = { navidad: { attack: 'bola de nieve', ifEnemy: 'si muñeco' }, parque: { attack: 'espantar' }, jurasico: { attack: 'rugir', ifEnemy: 'si raptor', untilGoal: 'hasta el nido' }, criaturas: { attack: 'dar baya', ifEnemy: 'si nubarrón', untilGoal: 'hasta el campamento' } };
+  var SHORT_WORLD = { navidad: { attack: 'bola de nieve', ifEnemy: 'si muñeco' }, parque: { attack: 'espantar' }, jurasico: { attack: 'rugir', ifEnemy: 'si raptor', untilGoal: 'hasta el nido' }, criaturas: { attack: 'dar baya', ifEnemy: 'si nubarrón', untilGoal: 'hasta el campamento' }, ia: { attack: 'reparar', ifEnemy: 'si hay bug', untilGoal: 'hasta la base' } };
   // Nombres del código Python en algunos mundos (solo en la vista de código)
-  var CODE_WORDS = { criaturas: [[/heroe\./g, ''], [/atacar\(\)/g, 'dar_baya()'], [/hay_enemigo_enfrente/g, 'hay_nubarron_enfrente'], [/en_la_meta/g, 'en_el_campamento']], jurasico: [[/heroe\./g, ''], [/atacar\(\)/g, 'rugir()'], [/hay_enemigo_enfrente/g, 'hay_raptor_enfrente'], [/en_la_meta/g, 'en_el_nido']] };
+  var CODE_WORDS = { ia: [[/heroe\./g, ''], [/atacar\(\)/g, 'reparar()'], [/hay_enemigo_enfrente/g, 'hay_bug_enfrente'], [/en_la_meta/g, 'en_la_base']], criaturas: [[/heroe\./g, ''], [/atacar\(\)/g, 'dar_baya()'], [/hay_enemigo_enfrente/g, 'hay_nubarron_enfrente'], [/en_la_meta/g, 'en_el_campamento']], jurasico: [[/heroe\./g, ''], [/atacar\(\)/g, 'rugir()'], [/hay_enemigo_enfrente/g, 'hay_raptor_enfrente'], [/en_la_meta/g, 'en_el_nido']] };
   function codeWords(t) { var l = CODE_WORDS[prefs.world]; if (l) l.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t; }
   function shortLabel(t) { var w = SHORT_WORLD[prefs.world]; return (w && w[t]) || SHORT[t] || t; }
   var PATH_DIRS = [['right', 'derecha', 'derecha'], ['left', 'izquierda', 'izquierda'], ['up', 'arriba', 'arriba'], ['down', 'abajo', 'abajo']];
@@ -324,6 +324,8 @@
     { id: 'exploradora', name: 'Exploradora' },
     { id: 'explorador', name: 'Explorador' },
     { id: 'ajolin', name: 'Ajolín' },
+    { id: 'byte', name: 'Byte, robot agente' },
+    { id: 'chip', name: 'Chip, robot agente' },
     { id: 'xolin', name: 'Xolín' },
     { id: 'reno', name: 'Reno' },
     { id: 'piloto', name: 'Piloto espacial' },
@@ -339,10 +341,11 @@
     { id: 'castillo', name: 'Castillo' },
     { id: 'navidad', name: 'Navidad' },
     { id: 'jurasico', name: 'Jurásico' },
-    { id: 'criaturas', name: 'Valle de criaturas' }
+    { id: 'criaturas', name: 'Valle de criaturas' },
+    { id: 'ia', name: 'Ciudad digital' }
   ];
   // Héroe que se elige solo al cambiar de mundo (si el niño no había elegido otro)
-  var WORLD_HERO = { parque: 'perro', pirata: 'pirata', castillo: 'vikinga', espacio: 'astronauta', bosque: 'ik', navidad: 'elfo', jurasico: 'dino', criaturas: 'exploradora' };
+  var WORLD_HERO = { parque: 'perro', pirata: 'pirata', castillo: 'vikinga', espacio: 'astronauta', bosque: 'ik', navidad: 'elfo', jurasico: 'dino', criaturas: 'exploradora', ia: 'byte' };
   if (CFG && CFG.heroes) HEROES = HEROES.filter(function (h) { return CFG.heroes.indexOf(h.id) > -1; });
   if (CFG && CFG.world) WORLDS = WORLDS.filter(function (w) { return w.id === CFG.world; });
   var PREFS_KEY = (CFG && CFG.prefsKey) || 'ik-bloques-prefs';
@@ -388,6 +391,15 @@
       [/Slimes/g, 'Murciélagos'], [/Slime/g, 'Murciélago'], [/slimes/g, 'murciélagos'], [/slime/g, 'murciélago'],
       [/a la bandera/g, 'a la puerta'], [/la bandera/g, 'la puerta'], [/La bandera/g, 'La puerta'], [/bandera/g, 'puerta'],
       [/los árboles/g, 'los muros'], [/árboles/g, 'muros']
+    ],
+    ia: [
+      [/Recoge las gemas/g, 'Reúne los datos'], [/todas las gemas/g, 'todos los datos'], [/las gemas/g, 'los datos'], [/Las gemas/g, 'Los datos'], [/una gema/g, 'un dato'],
+      [/las (\d+) gemas/g, 'los $1 datos'], [/gemas/g, 'datos'], [/gema/g, 'dato'], [/Gemas/g, 'Datos'], [/Gema/g, 'Dato'], [/encima de ella/g, 'encima de él'],
+      [/Derrota a los slimes/g, 'Repara los bugs'], [/Derrótalo/g, 'Repáralo'], [/derrótalo/g, 'repáralo'], [/Derrota/g, 'Repara'], [/derrota/g, 'repara'], [/Derrotados/g, 'Reparados'],
+      [/Slimes/g, 'Bugs'], [/Slime/g, 'Bug'], [/slimes/g, 'bugs'], [/slime/g, 'bug'],
+      [/hasta la bandera/g, 'hasta la base'], [/a la bandera/g, 'a la base'], [/la bandera/g, 'la base'], [/La bandera/g, 'La base'], [/bandera/g, 'base'],
+      [/si hay enemigo enfrente/g, 'si hay bug enfrente'], [/atacar/g, 'reparar'],
+      [/los árboles/g, 'los servidores'], [/árboles/g, 'servidores']
     ],
     criaturas: [
       [/Recoge las gemas/g, 'Hazte amigo de las criaturas'], [/todas las gemas/g, 'todas las criaturas'], [/las gemas/g, 'las criaturas'], [/Las gemas/g, 'Las criaturas'], [/una gema/g, 'una criatura'],
@@ -924,7 +936,7 @@
       var fk = frontKey();
       var p = fk.split(',');
       effects.push({ kind: 'slash', x: +p[0], y: +p[1], start: performance.now() });
-      sfx(prefs.hero === 'perro' ? 'woof' : prefs.hero === 'gato' ? 'meow' : (prefs.hero === 'dino' || prefs.hero === 'tricera') ? 'roar' : prefs.world === 'criaturas' ? 'ok' : 'hit');
+      sfx(prefs.hero === 'perro' ? 'woof' : prefs.hero === 'gato' ? 'meow' : (prefs.hero === 'dino' || prefs.hero === 'tricera') ? 'roar' : (prefs.world === 'criaturas' || prefs.world === 'ia') ? 'ok' : 'hit');
       if (game.enemies[fk]) {
         delete game.enemies[fk];
         effects.push({ kind: 'poof', x: +p[0], y: +p[1], start: performance.now() });
@@ -1507,6 +1519,7 @@
     castillo: { ground: ['#3B3F5C', '#363A55'], path: ['#C3C3D1', '#B9B9C8'], edge: '#7E7E92', item: 'llave', itemScale: 0.55, enemy: 'murcielago', goal: 'puerta' },
     navidad: { ground: ['#EEF5FB', '#E3EEF7'], path: ['#BFE3F5', '#B2DBEF'], edge: '#7FB3CF', item: 'regalo', itemScale: 0.5, enemy: 'munieco', goal: 'trineo' },
     criaturas: { ground: ['#A5D6A7', '#9CCF9F'], path: ['#FFF3C4', '#FBEAB0'], edge: '#D9C27A', items: ['ajolin', 'xolin', 'chispa', 'nopalin', 'monarca'], itemScale: 0.62, enemy: 'nubarron', goal: 'campamento' },
+    ia: { ground: ['#1E2A47', '#223050'], path: ['#E3F2FD', '#D6EAFB'], edge: '#7FA8D6', item: 'dato', itemScale: 0.5, enemy: 'bug', goal: 'base' },
     jurasico: { ground: ['#7CB342', '#72A83B'], path: ['#DDC195', '#D3B585'], edge: '#A1835A', item: 'huevo', itemScale: 0.46, enemy: 'raptor', goal: 'nido' }
   };
   function drawThemeMap(T, now, w) {
@@ -1515,6 +1528,12 @@
       for (x = 0; x < game.cols; x++) {
         ctx.fillStyle = th.ground[(x + y) % 2];
         ctx.fillRect(x * T, y * T, T, T);
+        if (w === 'ia') { // pistas de circuito
+          ctx.strokeStyle = 'rgba(77,208,225,.22)'; ctx.lineWidth = Math.max(1, T * 0.025);
+          var hq = hash(x, y);
+          ctx.beginPath(); ctx.moveTo(x * T, y * T + T * (0.3 + hq * 0.4)); ctx.lineTo(x * T + T * 0.5, y * T + T * (0.3 + hq * 0.4)); ctx.lineTo(x * T + T * 0.5, y * T + T); ctx.stroke();
+          ctx.fillStyle = 'rgba(77,208,225,.35)'; ctx.beginPath(); ctx.arc(x * T + T * 0.5, y * T + T * (0.3 + hq * 0.4), T * 0.04, 0, 7); ctx.fill();
+        }
         if (w === 'pirata') { // olas
           ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = Math.max(1, T * 0.03);
           var off = Math.sin(now / 700 + x + y * 2) * T * 0.08;
@@ -1552,6 +1571,7 @@
         else if (w === 'navidad') drawPine(x * T, y * T, T, hv, now);
         else if (w === 'jurasico') drawJungle(x * T, y * T, T, hv, now);
         else if (w === 'criaturas') drawMeadow(x * T, y * T, T, hv, now);
+        else if (w === 'ia') drawTech(x * T, y * T, T, hv, now);
         else drawWall(x * T, y * T, T, hv, now);
       }
     }
@@ -1592,6 +1612,43 @@
     });
     var fc = ['#F06292', '#FFD54F', '#BA68C8'][Math.floor(hv * 30) % 3];
     ctx.fillStyle = fc; ctx.beginPath(); ctx.arc(x + T * 0.32 + sway, y + T * 0.38, T * 0.06, 0, 7); ctx.arc(x + T * 0.66 - sway, y + T * 0.44, T * 0.05, 0, 7); ctx.fill();
+  }
+  function drawTech(x, y, T, hv, now) {
+    var cx = x + T / 2;
+    if (hv > 0.62) { // servidor con luces
+      ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(x + T * 0.2, y + T * 0.84, T * 0.62, T * 0.06);
+      ctx.fillStyle = '#37474F'; roundRect(x + T * 0.22, y + T * 0.1, T * 0.56, T * 0.76, T * 0.06); ctx.fill();
+      for (var i = 0; i < 4; i++) {
+        var yy = y + T * (0.17 + i * 0.17);
+        ctx.fillStyle = '#263238'; ctx.fillRect(x + T * 0.28, yy, T * 0.44, T * 0.11);
+        var on = Math.floor(now / 350 + hv * 20 + i * 1.7) % 3;
+        ctx.fillStyle = on === 0 ? '#69F0AE' : on === 1 ? '#40C4FF' : '#455A64';
+        ctx.fillRect(x + T * 0.6, yy + T * 0.035, T * 0.06, T * 0.04);
+        ctx.fillStyle = '#546E7A'; ctx.fillRect(x + T * 0.32, yy + T * 0.045, T * 0.18, T * 0.02);
+      }
+      return;
+    }
+    if (hv > 0.3) { // chip con patitas
+      ctx.strokeStyle = '#90A4AE'; ctx.lineWidth = Math.max(1, T * 0.035);
+      for (var j = 0; j < 3; j++) {
+        var k = T * (0.36 + j * 0.14);
+        ctx.beginPath(); ctx.moveTo(x + k, y + T * 0.18); ctx.lineTo(x + k, y + T * 0.82); ctx.moveTo(x + T * 0.18, y + k); ctx.lineTo(x + T * 0.82, y + k); ctx.stroke();
+      }
+      ctx.fillStyle = '#263238'; roundRect(x + T * 0.26, y + T * 0.26, T * 0.48, T * 0.48, T * 0.06); ctx.fill();
+      var glow = 0.5 + 0.5 * Math.sin(now / 500 + hv * 9);
+      ctx.fillStyle = 'rgba(77,208,225,' + (0.4 + glow * 0.5) + ')';
+      roundRect(x + T * 0.4, y + T * 0.4, T * 0.2, T * 0.2, T * 0.04); ctx.fill();
+      return;
+    }
+    // pantalla con código
+    ctx.fillStyle = '#455A64'; ctx.fillRect(cx - T * 0.05, y + T * 0.66, T * 0.1, T * 0.14); ctx.fillRect(cx - T * 0.16, y + T * 0.78, T * 0.32, T * 0.05);
+    ctx.fillStyle = '#263238'; roundRect(x + T * 0.14, y + T * 0.2, T * 0.72, T * 0.48, T * 0.05); ctx.fill();
+    ctx.fillStyle = '#0D47A1'; ctx.fillRect(x + T * 0.18, y + T * 0.24, T * 0.64, T * 0.4);
+    var cols = ['#69F0AE', '#FFD54F', '#80DEEA'];
+    for (var l = 0; l < 3; l++) {
+      var wd = T * (0.2 + ((hv * 37 + l * 13 + Math.floor(now / 900)) % 5) * 0.07);
+      ctx.fillStyle = cols[l]; ctx.fillRect(x + T * (0.22 + (l === 1 ? 0.06 : 0)), y + T * (0.3 + l * 0.11), wd, T * 0.05);
+    }
   }
   function drawJungle(x, y, T, hv, now) {
     var cx = x + T / 2;

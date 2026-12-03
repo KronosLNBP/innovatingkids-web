@@ -152,6 +152,38 @@
         '...gggppgggg....', 'bb..gggggg..bb..', 'bbb.GGGGGG.bbb..', '.bbbGyyyyGbbb...', '..b.yyYYyy.b....', '....yYYYYy......',
         '....yyYYyy......', '.....yyyy.......', '......yy........', '................']
     },
+    // ---------- Clase "Agentes de IA" ----------
+    byte: { // robot agente (turquesa)
+      pal: { y: '#FFD23F', k: '#263238', s: '#B0BEC5', b: '#1A237E', c: '#4DD0E1', o: '#26A69A', w: '#FFFFFF' },
+      rows: ['.....y......', '.....k......', '..ssssssss..', '..sbbbbbbs..', '..sbcbbcbs..', '..sbbbbbbs..',
+        '..ssssssss..', '.k.oooooo.k.', '.ksoowwoosk.', '...oooooo...', '...ss..ss...', '...kk..kk...']
+    },
+    chip: { // robot agente (rosa)
+      pal: { y: '#4DD0E1', k: '#263238', s: '#CFD8DC', b: '#311B92', c: '#FFEB3B', o: '#EC407A', w: '#FFFFFF' },
+      rows: ['.....y......', '.....k......', '..ssssssss..', '..sbbbbbbs..', '..sbcbbcbs..', '..sbbbbbbs..',
+        '..ssssssss..', '.k.oooooo.k.', '.ksoowwoosk.', '...oooooo...', '...ss..ss...', '...kk..kk...']
+    },
+    dato: { // cristal de datos
+      pal: { c: '#80DEEA', C: '#00ACC1', w: '#FFFFFF' },
+      rows: ['.....cc.....', '....cCCc....', '...cCwwCc...', '..cCwCCwCc..', '.cCCCCCCCCc.', '..cCCCCCCc..',
+        '...cCCCCc...', '....cCCc....', '.....cc.....']
+    },
+    bug: { // falla del sistema con forma de escarabajo
+      pal: { r: '#AB47BC', R: '#6A1B9A', k: '#263238', w: '#FFFFFF' },
+      rows: ['..k......k..', '...k....k...', '....kkkk....', '...rrrrrr...', '..rwkrrwkr..', '..rrrrrrrr..',
+        '.krRRrrRRrk.', '..rrrrrrrr..', '.krRRrrRRrk.', '...rrrrrr...', '..k......k..']
+    },
+    base: { // base de carga con pantalla
+      pal: { b: '#37474F', g: '#43A047', w: '#FFFFFF', y: '#FFD23F', k: '#263238' },
+      rows: ['.....yy.....', '....y..y....', '.....kk.....', '.bbbbbbbbbb.', '.bggggggggb.', '.bggggggwgb.',
+        '.bgwgggwggb.', '.bggwgwgggb.', '.bgggwggggb.', '.bggggggggb.', '.bbbbbbbbbb.', '....kkkk....']
+    },
+    nova: { // asistente virtual (tutora)
+      pal: { c: '#4DD0E1', C: '#B2EBF2', w: '#FFFFFF', k: '#1A237E', y: '#FFD23F', b: '#7E57C2', B: '#B39DDB' },
+      rows: ['.......y........', '.......k........', '....cccccccc....', '...cCCCCCCCCc...', '..cCwwCCCCwwCc..', '..cCwkCCCCwkCc..',
+        '..cCCCCCCCCCCc..', '..cCCkCCCCkCCc..', '..cCCCkkkkCCCc..', '...cCCCCCCCCc...', '....cccccccc....', '......bbbb......',
+        '....bbbbbbbb....', '...bbBBBBBBbb...', '....bbbbbbbb....', '................']
+    },
     // ---------- Objetos ----------
     hueso: {
       pal: { w: '#FFFFFF', g: '#CFD8DC' },
