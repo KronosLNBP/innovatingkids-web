@@ -146,3 +146,13 @@
 .dr-thr { position: relative; overflow: visible; }
 .dr-thr i { border-radius: 999px 0 0 999px; }
 .dr-hover { position: absolute; top: -4px; width: 3px; height: 18px; background: #F2C508; border-radius: 2px; transform: translateX(-1px); }
+/* Técnico de celulares (bateria-iphone.html) */
+.dr-card-tool { width: 118px; min-height: 104px; }
+.dr-ico-txt { font-size: 26px; line-height: 1; font-weight: 900; color: #F2C508; }
+.dr-gauge { position: relative; height: 18px; border-radius: 999px; background: linear-gradient(90deg, #3EBFE3 0%, #B6D485 35%, #F2C508 60%, #E94945 80%); }
+.dr-gauge-zone { position: absolute; left: 40%; width: 20%; top: -4px; bottom: -4px; border: 3px solid #23313b; border-radius: 8px; }
+.dr-gauge i { position: absolute; top: -6px; width: 6px; height: 30px; margin-left: -3px; background: #23313b; border-radius: 3px; left: 5%; }
+.dr-gauge-row { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: center; font-size: 14px; font-weight: 700; }
+.dr-hold { touch-action: none; user-select: none; -webkit-user-select: none; }
+.dr-hold.is-on { background: #E94945; color: #fff; }
+.dr-steps .dr-steps-count { font-size: 13px; color: #6c7a84; padding-left: 36px; text-decoration: none; }

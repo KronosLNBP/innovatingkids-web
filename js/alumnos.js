@@ -10,6 +10,7 @@ import {
 // Rutas de aprendizaje (juegos). total = número de niveles de cada juego.
 const NIVELES = [
   { id: 'hardware', titulo: 'Computación básica: hardware', texto: 'Partes de la computadora, arma una PC y 3 sesiones de 45 min: puertos, seguridad y archivos.', url: 'juego-hardware.html', total: 9, sprite: 'perro' },
+  { id: 'bateria-iphone', titulo: 'Técnico de celulares', texto: 'Clase de 20 min, siguiente nivel: cambia la batería de un iPhone 15, 16 y 17 Pro Max con herramientas, calor, tiras adhesivas y torque, con la Ingeniera Volta.', url: 'bateria-iphone.html', total: 4, sprite: 'celular' },
   { id: 'drone', titulo: 'Arma tu drone', texto: 'Clase de 45 min: arma un drone de carreras en un taller 3D, suelda, configura, pruébalo en banco y vuélalo, con la Capitana Hélice.', url: 'drone.html', total: 9, sprite: 'dron' },
   { id: 'agentes-ia', titulo: 'Agentes de IA', texto: 'Clase de 45 min: programa a Byte, tu robot agente, y descubre cómo piensa una inteligencia artificial, con Nova como tutora.', url: 'agentes-ia.html', total: 9, sprite: 'byte' },
   { id: 'criaturas', titulo: 'Exploradores de criaturas', texto: 'Clase de 45 min: hazte amigo de las criaturas del Valle con bloques y código, con Lumi como tutora.', url: 'criaturas.html', total: 9, sprite: 'ajolin' },

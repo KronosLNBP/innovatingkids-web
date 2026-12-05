@@ -195,6 +195,15 @@
       rows: ['..gggggggggg..', '......kk......', '....yyyyyy....', '...yhhhhhhy...', '...hsssssshh..', '...hswkswksh..', '...hsssssssh..',
         '....ssskkss...', '....bbbbbb....', '...bbbybbbbb..', '..sbbbbbbbbs..', '...bbbbbbbb...', '....kk..kk....']
     },
+    // ---------- Clase "Técnico de celulares" ----------
+    celular: {
+      pal: { k: '#263238', g: '#8a8680', s: '#0b1020', c: '#3EBFE3', b: '#B6D485', w: '#FFFFFF' },
+      rows: ['.gggggggg.', 'gkkkkkkkkg', 'gkcccccckg', 'gkcwwwwckg', 'gkcccccckg', 'gkcbbbbckg', 'gkcbbbbckg', 'gkcccccckg', 'gkcccccckg', 'gkkkkkkkkg', 'gkkkggkkkg', '.gggggggg.']
+    },
+    volta: { // tutora "Ingeniera Volta"
+      pal: { k: '#263238', s: '#C68B59', h: '#2B1B12', y: '#3EBFE3', b: '#254E64', w: '#FFFFFF', g: '#F2C508', m: '#B5473A' },
+      rows: ['....hhhhhh....', '...hhhhhhhh...', '..hhssssssh...', '..hsyyssyysh..', '..hsywsswysh..', '..hssssssssh..', '...sssmmsss...', '....ssssss....', '....bbggbb....', '...bbbggbbbb..', '..sbbbbbbbbs..', '...bbbbbbbb...', '....kk..kk....']
+    },
     // ---------- Objetos ----------
     hueso: {
       pal: { w: '#FFFFFF', g: '#CFD8DC' },
