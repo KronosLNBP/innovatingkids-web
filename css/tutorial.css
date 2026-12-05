@@ -1,0 +1,41 @@
+/* Tutorial de clases (drone + técnico de celulares) */
+.tu-tabs { background: #fff; border-bottom: 1px solid var(--line); }
+.tu-tabs .container { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+.tu-tabs a { flex: 0 0 auto; text-decoration: none; font-weight: 700; color: var(--navy); background: var(--soft); border-radius: 999px; padding: 8px 16px; font-size: 15px; }
+.tu-tabs a:hover, .tu-tabs a:focus-visible { background: var(--yellow); }
+.tu-wrap { max-width: 980px; margin: 0 auto; }
+.tu-block { padding: 8px 0 40px; scroll-margin-top: 70px; }
+.tu-block > h2 { font-family: var(--font-display); color: var(--navy); font-size: clamp(28px, 4.5vw, 40px); margin: 0 0 8px; }
+.tu-lead { color: var(--muted); font-size: 18px; margin: 0 0 22px; }
+.tu-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 24px; }
+.tu-chips li { background: var(--soft); color: var(--navy); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 600; }
+.tu-basics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 30px; }
+.tu-basics div { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.tu-basics strong { display: block; color: var(--navy); font-size: 17px; margin-bottom: 4px; }
+.tu-basics p { margin: 0; color: var(--muted); font-size: 15px; }
+.tu-step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(37,78,100,.06); padding: 24px; margin-bottom: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: start; scroll-margin-top: 70px; }
+.tu-step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.tu-num { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px; background: var(--yellow); color: var(--navy); font-weight: 900; font-size: 20px; display: grid; place-items: center; box-shadow: 0 3px 0 var(--yellow-shadow); }
+.tu-step h3 { font-family: var(--font-display); color: var(--navy); font-size: 23px; margin: 0; line-height: 1.15; }
+.tu-min { display: block; font-size: 13px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .04em; }
+.tu-goal { margin: 0 0 10px; color: var(--ink); font-weight: 600; }
+.tu-step ol { margin: 0 0 12px; padding-left: 22px; color: var(--ink); }
+.tu-step ol li { margin-bottom: 5px; }
+.tu-tip, .tu-warn { border-radius: 14px; padding: 10px 14px; font-size: 15px; margin: 8px 0 0; }
+.tu-tip { background: #EEF6E2; color: #2f4a17; }
+.tu-warn { background: #FDECEC; color: #7a2321; }
+.tu-lbl { display: block; font-weight: 800; }
+.tu-step figure { margin: 0; }
+.tu-step img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); }
+.tu-step figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; text-align: center; }
+.tu-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); margin: 0 0 26px; font-size: 15px; }
+.tu-table th, .tu-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tu-table thead th { background: var(--navy); color: #fff; }
+.tu-table tbody th { color: var(--navy); }
+.tu-scroll { overflow-x: auto; }
+.tu-note { background: var(--soft); border-radius: 18px; padding: 16px 20px; color: var(--navy); margin: 0 0 26px; }
+.tu-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+@media (max-width: 760px) {
+  .tu-step { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .tu-step figure { order: -1; }
+}
