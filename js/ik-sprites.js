@@ -184,6 +184,17 @@
         '..cCCCCCCCCCCc..', '..cCCkCCCCkCCc..', '..cCCCkkkkCCCc..', '...cCCCCCCCCc...', '....cccccccc....', '......bbbb......',
         '....bbbbbbbb....', '...bbBBBBBBbb...', '....bbbbbbbb....', '................']
     },
+    // ---------- Clase "Arma tu drone" ----------
+    dron: { // drone visto de frente
+      pal: { k: '#263238', g: '#90A4AE', b: '#0D5085', y: '#F2C508', r: '#E94945', c: '#3EBFE3', w: '#FFFFFF' },
+      rows: ['gggg....gggg', '.kk......kk.', '.kk......kk.', '.kbbbbbbbbk.', '..bcwbbcwb..', '..bbbyybbb..', '..rbbbbbbr..',
+        '.kk..kk..kk.', '.k...kk...k.', '............']
+    },
+    helice: { // tutora "Capitana Hélice"
+      pal: { k: '#263238', s: '#FFD8B5', h: '#7A3E1D', y: '#F2C508', b: '#0D5085', w: '#FFFFFF', g: '#90A4AE' },
+      rows: ['..gggggggggg..', '......kk......', '....yyyyyy....', '...yhhhhhhy...', '...hsssssshh..', '...hswkswksh..', '...hsssssssh..',
+        '....ssskkss...', '....bbbbbb....', '...bbbybbbbb..', '..sbbbbbbbbs..', '...bbbbbbbb...', '....kk..kk....']
+    },
     // ---------- Objetos ----------
     hueso: {
       pal: { w: '#FFFFFF', g: '#CFD8DC' },
