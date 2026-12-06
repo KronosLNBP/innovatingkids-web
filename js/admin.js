@@ -1,6 +1,6 @@
 // Panel de administración del portal de alumnos (admin.html).
 // Solo funciona para cuentas con documento admins/{uid} en Firestore (ver firestore.rules).
-import { CONTENIDO, URL_GUIA } from './contenido-cursos.js';
+import { CONTENIDO, URL_GUIA, CURSOS_ING, MARCA_ING } from './contenido-cursos.js?v=20261205c';
 import {
   listo, entrar, salir, alCambiarSesion, recuperar, leer, listar, guardar, ahora,
   crearCuenta, usuarioAEmail, usuarioValido, esCorreoReal, mensajeError, esc, urlSegura
@@ -291,7 +291,7 @@ async function pintarAvance() {
 }
 
 // Estrellas de los juegos (las guarda el alumno al jugar)
-const JUEGOS = [['hardware', 'Computación básica: hardware', 9], ['bloques', 'Programación con bloques', 51], ['aleteo', 'Tutorial Astro Salto (JavaScript)', 11], ['cubos', 'Mundo de Cubos (3D)', 8], ['navidad', 'Aventura de Navidad', 8], ['dinosaurios', 'Vivir con dinosaurios', 9], ['criaturas', 'Exploradores de criaturas', 9], ['agentes-ia', 'Agentes de IA', 9], ['drone', 'Arma tu drone', 9], ['bateria-iphone', 'Técnico de celulares (iPhone)', 4]];
+const JUEGOS = [['hardware', 'Computación básica: hardware', 9], ['bloques', 'Programación con bloques', 51], ['aleteo', 'Tutorial Astro Salto (JavaScript)', 11], ['cubos', 'Mundo de Cubos (3D)', 8], ['navidad', 'Aventura de Navidad', 8], ['dinosaurios', 'Vivir con dinosaurios', 9], ['criaturas', 'Exploradores de criaturas', 9], ['agentes-ia', 'Agentes de IA', 9], ['drone', 'Arma tu drone', 9], ['bateria-iphone', 'Técnico de celulares (iPhone)', 4], ['ing-programacion', 'Ing. · Laboratorio de programación', 6], ['ing-circuitos', 'Ing. · Laboratorio de circuitos', 6], ['ing-fisica', 'Ing. · Laboratorio de mecánica', 6], ['ing-calculo', 'Ing. · Laboratorio de cálculo', 6]];
 async function pintarJuegos(uid) {
   const box = $('e-juegos');
   box.innerHTML = '<p class="portal-muted">Cargando niveles…</p>';
@@ -372,8 +372,10 @@ $('f-reemplazo').addEventListener('submit', async (ev) => {
 });
 
 // ---------- Cursos ----------
+function cursosIngFaltantes() { return CURSOS_ING.filter((c) => !cursos.some((x) => x.id === c.id)); }
 function pintarCursos() {
   $('btn-semilla').hidden = cursos.length > 0;
+  $('btn-ing').hidden = !cursosIngFaltantes().length;
   $('btn-contenido').hidden = !cursosSinContenido().length;
   $('lista-cursos').innerHTML = cursos.length
     ? cursos.map((c) =>
@@ -423,6 +425,24 @@ $('btn-contenido').addEventListener('click', async () => {
     }
     await cargarTodo();
     aviso(pendientes.length === 1 ? 'Se agregó el contenido a 1 curso.' : 'Se agregó el contenido a ' + pendientes.length + ' cursos.');
+  } catch (e) { aviso(mensajeError(e), true); }
+  b.disabled = false;
+});
+
+// Cursos de 1er semestre de ingeniería (submarca)
+$('btn-ing').addEventListener('click', async () => {
+  const b = $('btn-ing'); b.disabled = true;
+  const faltan = cursosIngFaltantes();
+  try {
+    for (let i = 0; i < faltan.length; i++) {
+      const c = faltan[i];
+      await guardar('cursos/' + c.id, { nombre: c.nombre + ' (' + MARCA_ING + ')', orden: 100 + CURSOS_ING.indexOf(c), marca: 'ingenieria', modulos: modulosSugeridos(c.id) }, false);
+      const items = materialesSugeridos(c.id, []);
+      items.push({ titulo: 'Laboratorio interactivo del curso', url: 'https://www.innovatingkids.com.mx/' + c.simulador });
+      await guardar('cursos/' + c.id + '/privado/materiales', { items }, false);
+    }
+    await cargarTodo();
+    aviso('Se cargaron ' + faltan.length + ' cursos de ' + MARCA_ING + ' con sus módulos, su guía y su laboratorio.');
   } catch (e) { aviso(mensajeError(e), true); }
   b.disabled = false;
 });

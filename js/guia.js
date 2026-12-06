@@ -1,5 +1,5 @@
 // Guía del alumno: guia.html?curso=python muestra los módulos del curso; sin curso, la lista de guías.
-import { CONTENIDO } from './contenido-cursos.js';
+import { CONTENIDO } from './contenido-cursos.js?v=20261205c';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,7 +19,7 @@ if (!curso) {
   $('g-titulo').textContent = 'Guía de ' + curso.nombre;
   $('g-lead').textContent = curso.descripcion;
   const datos = $('g-datos');
-  datos.innerHTML = '<li><strong>' + curso.modulos.length + '</strong> módulos</li><li>Edad: <strong>' + esc(curso.edad) + '</strong></li><li>Proyecto final: <strong>' + esc(curso.proyecto) + '</strong></li>';
+  datos.innerHTML = '<li><strong>' + curso.modulos.length + '</strong> módulos</li><li>' + (curso.marca === 'ingenieria' ? 'Nivel' : 'Edad') + ': <strong>' + esc(curso.edad) + '</strong></li><li>Proyecto final: <strong>' + esc(curso.proyecto) + '</strong></li>';
   datos.hidden = false;
   $('g-cuerpo').innerHTML =
     '<nav class="guia-indice" aria-label="Módulos del curso"><ol>' +

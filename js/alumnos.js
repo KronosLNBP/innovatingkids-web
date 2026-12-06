@@ -10,6 +10,11 @@ import {
 // Rutas de aprendizaje (juegos). total = número de niveles de cada juego.
 const NIVELES = [
   { id: 'hardware', titulo: 'Computación básica: hardware', texto: 'Partes de la computadora, arma una PC y 3 sesiones de 45 min: puertos, seguridad y archivos.', url: 'juego-hardware.html', total: 9, sprite: 'perro' },
+  // Innovating Ingeniería (universidad): solo se muestran a alumnos con un curso ing-*
+  { id: 'ing-programacion', ing: true, titulo: 'Laboratorio de Programación', texto: 'Universidad · 1er semestre. Pruebas de escritorio, tipos, depuración, recursividad, arreglos y apuntadores en Python y C.', url: 'ing-programacion.html', total: 6 },
+  { id: 'ing-circuitos', ing: true, titulo: 'Laboratorio de Circuitos Eléctricos', texto: 'Universidad · 1er semestre. Ley de Ohm, serie y paralelo, divisor de voltaje, Kirchhoff y circuitos RC con multímetro virtual.', url: 'ing-circuitos.html', total: 6 },
+  { id: 'ing-fisica', ing: true, titulo: 'Laboratorio de Mecánica', texto: 'Universidad · 1er semestre. Vectores, MRUA, tiro parabólico, Newton, plano inclinado y energía con simulaciones.', url: 'ing-fisica.html', total: 6 },
+  { id: 'ing-calculo', ing: true, titulo: 'Laboratorio de Cálculo Diferencial', texto: 'Universidad · 1er semestre. Límites, continuidad, derivadas y optimización con gráficas interactivas.', url: 'ing-calculo.html', total: 6 },
   { id: 'bateria-iphone', titulo: 'Técnico de celulares', texto: 'Clase de 20 min, siguiente nivel: cambia la batería de un iPhone 15, 16 y 17 Pro Max con herramientas, calor, tiras adhesivas y torque, con la Ingeniera Volta.', url: 'bateria-iphone.html', total: 4, sprite: 'celular' },
   { id: 'drone', titulo: 'Arma tu drone', texto: 'Clase de 45 min: arma un drone de carreras en un taller 3D, suelda, configura, pruébalo en banco y vuélalo, con la Capitana Hélice.', url: 'drone.html', total: 9, sprite: 'dron' },
   { id: 'agentes-ia', titulo: 'Agentes de IA', texto: 'Clase de 45 min: programa a Byte, tu robot agente, y descubre cómo piensa una inteligencia artificial, con Nova como tutora.', url: 'agentes-ia.html', total: 9, sprite: 'byte' },
@@ -142,7 +147,7 @@ $('btn-salir').addEventListener('click', async () => {
 
 // ---------- Portal ----------
 async function pintarPortal(uid, alumno) {
-  pintarNiveles(uid);
+  pintarNiveles(uid, alumno);
   const nombre = (alumno.nombre || '').trim().split(/\s+/)[0] || '';
   $('p-hola').textContent = nombre ? '¡Hola, ' + nombre + '!' : '¡Hola!';
   const ids = Array.isArray(alumno.cursos) ? alumno.cursos : [];
@@ -165,11 +170,16 @@ async function pintarPortal(uid, alumno) {
   $('p-calificaciones').innerHTML = datos.length ? datos.map(bloqueCalificaciones).join('') : vacio('Tus calificaciones aparecerán aquí.');
 }
 
-async function pintarNiveles(uid) {
+async function pintarNiveles(uid, alumno) {
   const box = $('p-niveles');
-  const datos = await Promise.all(NIVELES.map((n) => leer('alumnos/' + uid + '/juegos/' + n.id).catch(() => null)));
+  // Universitarios (cursos ing-*) ven sus laboratorios; los demás, los juegos de Innovating Kids
+  const ids = (alumno && Array.isArray(alumno.cursos)) ? alumno.cursos : [];
+  const conIng = ids.some((c) => /^ing-/.test(c)), conKids = !conIng || ids.some((c) => !/^ing-/.test(c));
+  const lista = NIVELES.filter((n) => (n.ing ? conIng : conKids));
+  if (conIng && !conKids && $('mn-t')) { $('mn-t').textContent = 'Mis laboratorios'; }
+  const datos = await Promise.all(lista.map((n) => leer('alumnos/' + uid + '/juegos/' + n.id).catch(() => null)));
   box.innerHTML = '';
-  NIVELES.forEach((n, i) => {
+  lista.forEach((n, i) => {
     const niv = (datos[i] && datos[i].niveles) || {};
     const total = (datos[i] && datos[i].total) || n.total;
     const hechos = Object.keys(niv).filter((k) => +niv[k] > 0).length;
@@ -180,9 +190,10 @@ async function pintarNiveles(uid) {
     a.href = n.url;
     a.innerHTML = '<div class="portal-nivel-head"><span class="portal-nivel-sprite"></span><div><h3>' + esc(n.titulo) + '</h3><p class="portal-muted">' + esc(n.texto) + '</p></div></div>' +
       '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Avance en ' + esc(n.titulo) + '"><span style="width:' + pct + '%"></span></div>' +
-      '<p class="progress-label"><strong>' + hechos + ' de ' + total + '</strong> niveles · <span class="portal-star" aria-hidden="true">★</span> ' + estrellas + ' estrellas</p>' +
-      '<span class="btn btn-yellow portal-nivel-btn">' + (hechos ? (hechos >= total ? 'Jugar otra vez' : 'Continuar') : 'Empezar') + '</span>';
-    if (window.IKSprites) a.querySelector('.portal-nivel-sprite').appendChild(window.IKSprites.canvasOf(n.sprite, 64));
+      '<p class="progress-label"><strong>' + hechos + ' de ' + total + '</strong> ' + (n.ing ? 'prácticas' : 'niveles') + ' · <span class="portal-star" aria-hidden="true">★</span> ' + estrellas + ' estrellas</p>' +
+      '<span class="btn btn-yellow portal-nivel-btn">' + (hechos ? (hechos >= total ? (n.ing ? 'Repasar' : 'Jugar otra vez') : 'Continuar') : (n.ing ? 'Entrar al laboratorio' : 'Empezar')) + '</span>';
+    if (n.ing) { a.classList.add('portal-nivel-ing'); a.querySelector('.portal-nivel-sprite').innerHTML = '<span class="portal-ing-ico" aria-hidden="true">' + ({ 'ing-programacion': '{ }', 'ing-circuitos': 'Ω', 'ing-fisica': 'F⃗', 'ing-calculo': '∫' }[n.id] || '∑') + '</span>'; }
+    else if (window.IKSprites) a.querySelector('.portal-nivel-sprite').appendChild(window.IKSprites.canvasOf(n.sprite, 64));
     box.appendChild(a);
   });
 }

@@ -781,3 +781,8 @@ html.gate-locked #guia, html.gate-locked #g-datos { display: none; }
 .guia-cols .guia-act { background: #E8F3DA; }
 .guia-cols .guia-reto { background: #FFF4C7; }
 .guia-pie { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; }
+
+/* Innovating Ingeniería en el portal */
+.portal-nivel-ing .portal-nivel-sprite { background: #0E1B26; }
+.portal-ing-ico { color: #3EBFE3; font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.portal-nivel-ing { border-color: #BFD6E6; }
