@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transmite tu Nintendo Switch: streaming con OBS y YouTube | Innovating Kids</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Clase de 45 minutos: arma un estudio de streaming, conecta la capturadora, configura OBS y aprende a transmitir en YouTube de forma segura, con un adulto.">
+  <link rel="canonical" href="https://www.innovatingkids.com.mx/streaming-switch.html">
+  <meta name="theme-color" content="#254E64">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Innovating Kids">
+  <meta property="og:title" content="Arma tu drone | Innovating Kids">
+  <meta property="og:description" content="Simulador de 9 misiones: piezas, armado, soldadura, configuración, prueba en banco y vuelo.">
+  <meta property="og:url" content="https://www.innovatingkids.com.mx/streaming-switch.html">
+  <meta property="og:image" content="https://www.innovatingkids.com.mx/img/student/1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>document.documentElement.classList.add('gate-locked');</script>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261205c">
+  <link rel="stylesheet" href="css/bloques.css?v=20261203a">
+  <link rel="stylesheet" href="css/ing.css?v=20261205b">
+  <link rel="stylesheet" href="css/stream.css?v=20261205a">
+</head>
+<body data-juego="streaming-switch" class="ing-page ik-stream">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ENCABEZADO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Innovating Kids, inicio">
+        <img src="img/logo.png" alt="" width="52" height="52">
+        <span class="brand-name">Innovating <span>Kids</span></span>
+      </a>
+      <nav class="main-nav" id="menu" aria-label="Principal">
+        <a href="index.html#cursos">Cursos</a>
+        <a href="cursos.html">Detalle de cursos</a>
+        <a href="programacion-con-bloques.html">Programación con bloques</a>
+        <a href="index.html#como">Cómo funciona</a>
+        <a href="modalidades.html">Modalidades</a>
+        <a class="nav-login" href="alumnos.html" aria-label="Entrar al portal de alumnos" title="Portal de alumnos: iniciar sesión"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Entrar</a>
+        <a href="index.html#preguntas">Preguntas</a>
+        <a href="examen.html">Examen</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-teal" href="clase-muestra.html">Clase muestra gratis</a>
+        <a class="btn btn-login-m" href="alumnos.html" aria-label="Entrar al portal de alumnos">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span>Entrar</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+    <main id="contenido">
+    <section class="hero page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> <span>Transmite tu Nintendo Switch</span></nav>
+        <h1 class="display">Transmite tu Nintendo Switch</h1>
+        <p class="hero-lead">Arma un estudio de streaming de verdad: conoce la capturadora, conecta los cables, crea tu escena en OBS Studio, ajusta la calidad y aprende a salir en vivo en YouTube de forma segura. Clase de 45 minutos en 6 misiones, con Pixel como guía.</p>
+        <p class="hero-lead" style="font-size:15px;opacity:.85">Importante: YouTube permite transmitir desde los 16 años; de 13 a 15, solo con un adulto presente y visible. En esta clase aprendes cómo se hace para practicarlo <b>con un adulto y en su canal</b>.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-yellow" href="#juego">¡A jugar!</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gate" id="gate" aria-live="polite">
+      <div class="container">
+        <div class="portal-card gate-card">
+          <div class="gate-state" data-gate="revisando">
+            <div class="portal-spinner" aria-hidden="true"></div>
+            <p>Revisando tu sesión…</p>
+          </div>
+          <div class="gate-state" data-gate="login" hidden>
+            <h2 class="display">Esta clase es para alumnos de Innovating Kids</h2>
+            <p>Entra al portal de alumnos con tu usuario y contraseña. Al entrar, te traemos de regreso a la clase.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-yellow" href="alumnos.html?volver=streaming-switch.html">Entrar al portal</a>
+              <a class="btn btn-outline" href="clase-muestra.html">¿Aún no eres alumno? Clase muestra gratis</a>
+            </div>
+          </div>
+          <div class="gate-state" data-gate="sinacceso" hidden>
+            <h2 class="display">Tu cuenta todavía no tiene acceso</h2>
+            <p>Tu cuenta no está activa como alumno. Pide ayuda a tu maestro.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-yellow" href="alumnos.html">Ir al portal</a>
+              <a class="btn btn-outline js-wa" href="#" data-msg="Hola, mi cuenta del portal de Innovating Kids no tiene acceso a la clase Transmite tu Nintendo Switch.">Escribir por WhatsApp</a>
+            </div>
+          </div>
+          <div class="gate-state" data-gate="error" hidden>
+            <h2 class="display">No pudimos revisar tu sesión</h2>
+            <p>Revisa tu conexión a internet y vuelve a cargar la página.</p>
+            <div class="hero-ctas"><a class="btn btn-yellow" href="streaming-switch.html">Volver a cargar</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ing-section" id="juego" aria-labelledby="ing-title">
+      <div class="container">
+        <div class="ing-lab">
+          <div class="ing-top">
+            <span class="st-tutor" id="st-tutor" aria-hidden="true"></span>
+            <div class="ing-top-t"><p class="ing-kicker" id="ing-kicker">Misión 1</p><h2 class="ing-title" id="ing-title">Transmite tu Nintendo Switch</h2></div>
+            <ol class="ing-levels" id="ing-levels" aria-label="Misiones"></ol>
+            <span class="ing-timer" aria-label="Tiempo de la misión"><span aria-hidden="true">⏱ </span><span id="ing-timer">0:00</span></span>
+          </div>
+          <div class="ing-body">
+            <div class="ing-panel">
+              <p class="ing-count" id="ing-count">Reto 1</p>
+              <div class="ing-prompt" id="ing-prompt" aria-live="polite"></div>
+              <div id="ing-work"></div>
+              <div class="ing-actions"><button type="button" class="btn btn-yellow" id="ing-check">Comprobar</button></div>
+              <div class="ing-fb" id="ing-fb" role="status" hidden></div>
+              <details class="ing-hint" id="ing-hint"><summary>Ver pista</summary><p id="ing-hint-txt"></p></details>
+            </div>
+            <div class="ing-stage">
+              <canvas class="ing-canvas" id="ing-canvas" aria-label="Estudio de streaming"></canvas>
+              <p class="ing-stage-note" id="ing-stage-note"></p>
+            </div>
+          </div>
+          <div class="ing-overlay" id="ing-overlay" hidden></div>
+        </div>
+        <p class="ik-sesion ing-sesion" id="ik-sesion" role="status" hidden></p>
+        <section class="ing-fin" id="fin" hidden>
+          <span class="ing-badge">Certificado de streamer</span>
+          <h2>¡Terminaste la clase Transmite tu Nintendo Switch!</h2>
+          <p>Ya sabes conectar una capturadora, armar tu escena en OBS, ajustar la calidad y transmitir de forma segura. Para practicarlo de verdad, pídele a un adulto que te acompañe.</p>
+          <div class="hero-ctas" style="justify-content:center"><a class="btn btn-yellow" href="alumnos.html">Ir a mi portal</a></div>
+        </section>
+        <section class="st-glosario" aria-labelledby="st-g">
+          <h2 id="st-g">Lista de compras del estudio</h2>
+          <ul>
+            <li><b>Consola en su dock</b> con el cargador original (la Switch Lite no tiene salida de video).</li>
+            <li><b>Capturadora</b> USB con entrada y salida HDMI, y <b>2 cables HDMI</b>.</li>
+            <li><b>Computadora</b> con un puerto USB libre y <b>OBS Studio</b> (gratis, en obsproject.com).</li>
+            <li><b>Micrófono</b> USB o de diadema, y <b>audífonos</b> para evitar el eco.</li>
+            <li><b>Internet</b> estable (mejor por cable): para 1080p a 30 FPS, unos 6 Mbps de subida.</li>
+            <li><b>Un adulto</b> con su canal de YouTube verificado.</li>
+          </ul>
+          <p class="st-fuentes">Fuentes: ayuda de YouTube (requisitos y ajustes de transmisión en vivo) y las guías de contenido de juegos de Nintendo para plataformas de video.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="img/logo.png" alt="Innovating Kids — Arte y Tecnología" width="128" height="128" loading="lazy">
+        <span class="brand-name">Innovating <span>Kids</span></span>
+        <p>Programación, robótica y videojuegos para niños. Parte de <a href="https://grupoempresarialdiaz.com.mx/">Grupo Empresarial Díaz</a>.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <div>
+          <strong>Explora</strong>
+          <a href="index.html#cursos">Cursos</a>
+          <a href="cursos.html">Detalle de cursos</a>
+          <a href="programacion-con-bloques.html">Programación con bloques</a>
+          <a href="navidad.html">Aventura de Navidad</a>
+          <a href="juego-hardware.html">Computación básica (juego)</a>
+          <a href="juego-cubos.html">Mundo de Cubos (3D)</a>
+          <a href="tutorial-astro-salto.html">Crea tu videojuego (JavaScript)</a>
+          <a href="ingenieria.html">Innovating Ingeniería (universidad)</a>
+          <a href="modalidades.html">Modalidades</a>
+          <a href="index.html#preguntas">Preguntas</a>
+          <a href="clase-muestra.html">Clase muestra gratis</a>
+          <a href="examen.html">Examen</a>
+          <a href="alumnos.html">Acceso alumnos</a>
+        </div>
+        <div>
+          <strong>Contacto</strong>
+          <a class="js-wa" href="#" data-msg="Hola, quiero información sobre Innovating Kids.">WhatsApp</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">© <span id="year">2026</span> Innovating Kids · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></div>
+  </footer>
+
+  <!-- WhatsApp flotante (escritorio) y barra fija (celular) -->
+  <a class="wa-float js-wa" href="#" data-msg="Hola, quiero información sobre los cursos de Innovating Kids." aria-label="Escríbenos por WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+  </a>
+  <div class="mobile-bar">
+    <a class="mb-wa js-wa" href="#" data-msg="Hola, quiero información sobre los cursos de Innovating Kids.">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp
+    </a>
+    <a class="mb-cta" href="clase-muestra.html">Clase gratis</a>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js?v=20261120a"></script>
+  <script src="js/ik-sprites.js?v=20261205c"></script>
+  <script src="js/ik-audio.js?v=20261125a"></script>
+  <script>(function(){var f=document.getElementById('st-tutor');if(f&&window.IKSprites)f.appendChild(window.IKSprites.canvasOf('pixel',48));})();</script>
+  <script type="module" src="js/streaming-switch.js?v=20261205a"></script>
+  <script type="module" src="js/solo-alumnos.js?v=20261125a"></script>
+  <script>setTimeout(function () { if (window.IK_GATE_OK) return; document.querySelectorAll('[data-gate]').forEach(function (e) { e.hidden = e.getAttribute('data-gate') !== 'error'; }); }, 12000);</script>
+  <script type="module" src="js/progreso.js?v=20261124a"></script>
+</body>
+</html>

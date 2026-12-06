@@ -291,7 +291,7 @@ async function pintarAvance() {
 }
 
 // Estrellas de los juegos (las guarda el alumno al jugar)
-const JUEGOS = [['hardware', 'Computación básica: hardware', 9], ['bloques', 'Programación con bloques', 51], ['aleteo', 'Tutorial Astro Salto (JavaScript)', 11], ['cubos', 'Mundo de Cubos (3D)', 8], ['navidad', 'Aventura de Navidad', 8], ['dinosaurios', 'Vivir con dinosaurios', 9], ['criaturas', 'Exploradores de criaturas', 9], ['agentes-ia', 'Agentes de IA', 9], ['drone', 'Arma tu drone', 9], ['bateria-iphone', 'Técnico de celulares (iPhone)', 4], ['ing-programacion', 'Ing. · Laboratorio de programación', 6], ['ing-circuitos', 'Ing. · Laboratorio de circuitos', 6], ['ing-fisica', 'Ing. · Laboratorio de mecánica', 6], ['ing-calculo', 'Ing. · Laboratorio de cálculo', 6]];
+const JUEGOS = [['hardware', 'Computación básica: hardware', 9], ['bloques', 'Programación con bloques', 51], ['aleteo', 'Tutorial Astro Salto (JavaScript)', 11], ['cubos', 'Mundo de Cubos (3D)', 8], ['navidad', 'Aventura de Navidad', 8], ['dinosaurios', 'Vivir con dinosaurios', 9], ['criaturas', 'Exploradores de criaturas', 9], ['agentes-ia', 'Agentes de IA', 9], ['drone', 'Arma tu drone', 9], ['bateria-iphone', 'Técnico de celulares (iPhone)', 4], ['streaming-switch', 'Transmite tu Nintendo Switch (OBS)', 6], ['ing-programacion', 'Ing. · Laboratorio de programación', 6], ['ing-circuitos', 'Ing. · Laboratorio de circuitos', 6], ['ing-fisica', 'Ing. · Laboratorio de mecánica', 6], ['ing-calculo', 'Ing. · Laboratorio de cálculo', 6]];
 async function pintarJuegos(uid) {
   const box = $('e-juegos');
   box.innerHTML = '<p class="portal-muted">Cargando niveles…</p>';

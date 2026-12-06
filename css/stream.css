@@ -1,0 +1,19 @@
+/* Clase "Transmite tu Nintendo Switch": tema Innovating Kids sobre el motor de laboratorios */
+.ik-stream { --ing-ink: #1D3F51; --ing-panel: #254E64; --ing-panel-2: #2E5D77; --ing-line: #3D6E8A; --ing-text: #FFFFFF; --ing-muted: #CFE3F2; --ing-cyan: #F2C508; }
+.ik-stream .ing-section { background: var(--soft, #E1EAF5); }
+.ik-stream .ing-lab { border-radius: 26px; border: 3px solid #254E64; box-shadow: 0 16px 0 rgba(37,78,100,.18); }
+.ik-stream .ing-top { background: #254E64; }
+.ik-stream .ing-kicker { color: #F2C508; }
+.ik-stream .ing-lv i { color: #F2C508; }
+.ik-stream .ing-prompt p { font-size: 17px; }
+.ik-stream .ing-opt { font-size: 16px; border-radius: 16px; background: #2E5D77; }
+.ik-stream .ing-opt:hover:not(:disabled) { border-color: #F2C508; }
+.ik-stream .ing-fb.is-ok { background: rgba(182,212,133,.22); border-color: #B6D485; }
+.ik-stream .ing-badge { background: #F2C508; color: #254E64; }
+.ik-stream .ing-fin { background: #254E64; border-color: #F2C508; }
+.st-tutor { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 16px; background: #E1EAF5; display: grid; place-items: center; }
+.st-tutor canvas { image-rendering: pixelated; }
+.st-glosario { margin-top: 24px; background: #fff; border-radius: 22px; padding: 22px 26px; color: #254E64; border: 2px solid #DBE4EF; }
+.st-glosario h2 { font-family: var(--font-display); margin: 0 0 10px; color: #254E64; }
+.st-glosario li { margin-bottom: 6px; }
+.st-fuentes { font-size: 13px; color: #46606F; margin: 10px 0 0; }

@@ -204,6 +204,10 @@
       pal: { k: '#263238', s: '#C68B59', h: '#2B1B12', y: '#3EBFE3', b: '#254E64', w: '#FFFFFF', g: '#F2C508', m: '#B5473A' },
       rows: ['....hhhhhh....', '...hhhhhhhh...', '..hhssssssh...', '..hsyyssyysh..', '..hsywsswysh..', '..hssssssssh..', '...sssmmsss...', '....ssssss....', '....bbggbb....', '...bbbggbbbb..', '..sbbbbbbbbs..', '...bbbbbbbb...', '....kk..kk....']
     },
+    pixel: { // tutor "Pixel", streamer con audífonos
+      pal: { k: '#263238', s: '#E0A878', p: '#9089C1', a: '#E94945', e: '#1D2B36', m: '#B5473A', y: '#F2C508', t: '#3EBFE3', w: '#FFFFFF' },
+      rows: ['....pppppp....', '...pppppppp...', '..aappppppaa..', '.aassssssssaa.', '.aaseesseesaa.', '.aassssssssaa.', '..assmmmmssa..', '..y.ssssss....', '....tttttt....', '...tttwwttt...', '..sttttttttts.', '...tttttttt...', '....kk..kk....']
+    },
     // ---------- Objetos ----------
     hueso: {
       pal: { w: '#FFFFFF', g: '#CFD8DC' },

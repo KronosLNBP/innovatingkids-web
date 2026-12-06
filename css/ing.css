@@ -113,3 +113,8 @@
   .ing-levels { gap: 4px; }
   .ing-panel { padding: 14px; }
 }
+
+.ing-seq { margin: 0; padding-left: 22px; color: #BFEBFA; min-height: 4px; }
+.ing-seq li { margin-bottom: 4px; }
+.ing-seq:empty { display: none; }
+.ing-canvas { touch-action: manipulation; }

@@ -118,7 +118,7 @@ export function createLab(cfg) {
 
   function renderLevels() {
     const open = maxOpen();
-    ui.levels.innerHTML = levels.map((l, i) => { const s = saved.stars[i] || 0, lock = i > open; return `<li><button type="button" class="ing-lv${i === lv ? ' is-cur' : ''}" data-lv="${i}" ${lock ? 'disabled' : ''} aria-label="Práctica ${i + 1}: ${esc(l.title)}${lock ? ', bloqueada' : ''}"><span>${i + 1}</span><i>${'★'.repeat(s)}</i></button></li>`; }).join('');
+    ui.levels.innerHTML = levels.map((l, i) => { const s = saved.stars[i] || 0, lock = i > open; return `<li><button type="button" class="ing-lv${i === lv ? ' is-cur' : ''}" data-lv="${i}" ${lock ? 'disabled' : ''} aria-label="${cfg.levelWord || 'Práctica'} ${i + 1}: ${esc(l.title)}${lock ? ', bloqueada' : ''}"><span>${i + 1}</span><i>${'★'.repeat(s)}</i></button></li>`; }).join('');
   }
   ui.levels.addEventListener('click', (e) => { const b = e.target.closest('[data-lv]'); if (b && !b.disabled) start(+b.dataset.lv); });
 
@@ -128,7 +128,7 @@ export function createLab(cfg) {
   function start(i) {
     lv = i; ti = 0; errors = 0; t0 = performance.now(); ui.overlay.hidden = true;
     const l = levels[i];
-    ui.kicker.textContent = `Práctica ${i + 1} de ${TOTAL} · ${l.minutes} min`;
+    ui.kicker.textContent = `${cfg.levelWord || 'Práctica'} ${i + 1} de ${TOTAL} · ${l.minutes} min`;
     ui.title.textContent = l.title;
     renderLevels(); showTask();
   }
@@ -137,18 +137,19 @@ export function createLab(cfg) {
     st = { run: 0, result: null };
     (task.controls || []).forEach((c) => { st[c.key] = c.value; });
     if (task.init) task.init(st);
-    ui.count.textContent = `Ejercicio ${ti + 1} de ${l.tasks.length}`;
+    ui.count.textContent = `${cfg.taskWord || 'Ejercicio'} ${ti + 1} de ${l.tasks.length}`;
     ui.prompt.innerHTML = (ti === 0 && l.intro ? `<p class="ing-intro">${l.intro}</p>` : '') + `<p>${task.prompt}</p>`;
     ui.fb.hidden = true; ui.hint.open = false; ui.hintTxt.innerHTML = task.hint || 'Revisa el planteamiento paso a paso.';
     ui.stageNote.textContent = task.note || '';
     ui.check.textContent = task.button || 'Comprobar';
-    ui.check.hidden = task.type === 'choice' || task.type === 'lines';
+    ui.check.hidden = task.type === 'choice' || task.type === 'lines' || task.type === 'order' || !!task.noCheck;
     renderWork();
   }
   function renderWork() {
     let h = '';
     if (task.code && task.type !== 'lines') h += `<pre class="ing-pre"><code>${esc(task.code.join('\n'))}</code></pre>`;
     if (task.type === 'choice') h += `<div class="ing-opts">${task.options.map((o, i) => `<button type="button" class="ing-opt" data-o="${i}">${o}</button>`).join('')}</div>`;
+    if (task.type === 'order') { st.ord = []; const idx = task.items.map((t, i) => i).sort((a, b) => ((a * 7 + 3) % task.items.length) - ((b * 7 + 3) % task.items.length)); h += `<ol class="ing-seq" id="ing-seq" aria-label="Tu orden"></ol><div class="ing-opts">${idx.map((i) => `<button type="button" class="ing-opt" data-ord="${i}">${task.items[i]}</button>`).join('')}</div>`; }
     if (task.type === 'lines') h += `<ol class="ing-code" aria-label="Código: toca la línea">${task.code.map((ln, i) => `<li><button type="button" data-ln="${i}"><span class="ing-ln">${i + 1}</span><code>${esc(ln) || '&nbsp;'}</code></button></li>`).join('')}</ol>`;
     if (task.controls) h += `<div class="ing-ctrls">${task.controls.map((c) => c.options
       ? `<label class="ing-ctrl"><span>${c.label}</span><select data-c="${c.key}">${c.options.map((o) => `<option value="${o}" ${o === st[c.key] ? 'selected' : ''}>${c.fmt ? c.fmt(o) : o}</option>`).join('')}</select></label>`
@@ -172,6 +173,8 @@ export function createLab(cfg) {
     if (done) return;
     const o = e.target.closest('[data-o]');
     if (o) { const k = +o.dataset.o; if (k === task.answer) { o.classList.add('is-ok'); pass(); } else { o.disabled = true; o.classList.add('is-bad'); mistake(task.why && task.why[k] ? task.why[k] : 'Esa no es. Revisa el planteamiento.'); } return; }
+    const od = e.target.closest('[data-ord]');
+    if (od) { const k = +od.dataset.ord; if (k === st.ord.length) { st.ord.push(k); od.disabled = true; od.classList.add('is-ok'); sfx('click'); const q = $('ing-seq'); if (q) q.innerHTML = st.ord.map((i) => `<li>${task.items[i]}</li>`).join(''); if (st.ord.length === task.items.length) pass(); } else { od.classList.add('is-bad'); setTimeout(() => od.classList.remove('is-bad'), 600); mistake(task.why && task.why[k] ? task.why[k] : 'Ese paso todavía no va. ¿Qué tiene que pasar antes?'); } return; }
     const ln = e.target.closest('[data-ln]');
     if (ln) { const k = +ln.dataset.ln; const ok = Array.isArray(task.answer) ? task.answer.includes(k) : k === task.answer; if (ok) { ln.classList.add('is-ok'); pass(); } else { ln.classList.add('is-bad'); mistake(task.why && task.why[k] ? task.why[k] : `La línea ${k + 1} es correcta. Busca otra.`); } }
   });
@@ -195,7 +198,7 @@ export function createLab(cfg) {
     ui.check.hidden = true;
     const l = levels[lv];
     const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'btn btn-yellow ing-next';
-    nx.textContent = ti + 1 < l.tasks.length ? 'Siguiente ejercicio' : 'Terminar práctica';
+    nx.textContent = ti + 1 < l.tasks.length ? (cfg.nextTask || 'Siguiente ejercicio') : (cfg.endLevel || 'Terminar práctica');
     nx.addEventListener('click', () => { if (ti + 1 < l.tasks.length) { ti++; showTask(); } else finish(); });
     ui.fb.appendChild(nx); nx.focus({ preventScroll: true });
   }
@@ -203,7 +206,7 @@ export function createLab(cfg) {
     const s = errors === 0 ? 3 : errors <= 2 ? 2 : 1, secs = Math.round((performance.now() - t0) / 1000);
     saved.stars[lv] = Math.max(saved.stars[lv] || 0, s); save(); renderLevels(); sfx('win');
     const last = lv === TOTAL - 1;
-    ui.overlay.innerHTML = `<div class="ing-ov-card" role="dialog" aria-label="Práctica terminada"><p class="ing-ov-k">Práctica ${lv + 1} terminada</p><p class="ing-ov-stars" aria-label="${s} de 3 estrellas">${'★'.repeat(s)}<span>${'★'.repeat(3 - s)}</span></p><p>Tiempo: ${Math.floor(secs / 60)} min ${secs % 60} s · ${errors ? errors + (errors === 1 ? ' error' : ' errores') : 'sin errores'}.</p><div class="ing-ov-btns">${last ? '<a class="btn btn-yellow" href="#fin">Ver mi constancia</a>' : '<button type="button" class="btn btn-yellow" data-ov="next">Siguiente práctica</button>'}<button type="button" class="btn btn-outline-light" data-ov="again">Repetir</button></div></div>`;
+    ui.overlay.innerHTML = `<div class="ing-ov-card" role="dialog" aria-label="${cfg.levelWord || 'Práctica'} terminada"><p class="ing-ov-k">${cfg.levelWord || 'Práctica'} ${lv + 1} terminada</p><p class="ing-ov-stars" aria-label="${s} de 3 estrellas">${'★'.repeat(s)}<span>${'★'.repeat(3 - s)}</span></p><p>Tiempo: ${Math.floor(secs / 60)} min ${secs % 60} s · ${errors ? errors + (errors === 1 ? ' error' : ' errores') : 'sin errores'}.</p><div class="ing-ov-btns">${last ? `<a class="btn btn-yellow" href="#fin">${cfg.finText || 'Ver mi constancia'}</a>` : `<button type="button" class="btn btn-yellow" data-ov="next">${cfg.nextLevel || 'Siguiente práctica'}</button>`}<button type="button" class="btn btn-outline-light" data-ov="again">Repetir</button></div></div>`;
     ui.overlay.hidden = false;
     if (last && ui.fin) ui.fin.hidden = false;
   }
@@ -218,6 +221,11 @@ export function createLab(cfg) {
     ui.canvas.width = Math.round(W * dpr); ui.canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener('resize', resize); resize();
+  ui.canvas.addEventListener('pointerdown', (e) => {
+    if (!task || !task.onPointer || done) return;
+    const r = ui.canvas.getBoundingClientRect();
+    task.onPointer(e.clientX - r.left, e.clientY - r.top, st, { bad: mistake, ok: pass, info: (t) => feedback(t, 'info'), live: updateLive, W, H });
+  });
   function frame(now) {
     if (W < 10) resize();
     ctx.save(); blueprint(ctx, W, H);
@@ -231,7 +239,7 @@ export function createLab(cfg) {
   requestAnimationFrame(frame);
   emit();
   start(maxOpen());
-  const api = { start, get task() { return task; }, get state() { return st; }, get level() { return lv; }, get index() { return ti; }, check, stars: () => saved.stars, setField: (i, v) => { const el = ui.work.querySelector(`input[data-f="${i}"]`); if (el) el.value = v; }, setCtrl: (k, v) => { st[k] = v; st.run = 0; updateLive(); }, next: () => { const b = ui.fb.querySelector('.ing-next'); if (b) b.click(); } };
+  const api = { start, get task() { return task; }, get state() { return st; }, get level() { return lv; }, get index() { return ti; }, check, stars: () => saved.stars, tap: (x, y) => { if (task && task.onPointer && !done) task.onPointer(x, y, st, { bad: mistake, ok: pass, info: (t) => feedback(t, 'info'), live: updateLive, W, H }); }, size: () => ({ W, H }), setField: (i, v) => { const el = ui.work.querySelector(`input[data-f="${i}"]`); if (el) el.value = v; }, setCtrl: (k, v) => { st[k] = v; st.run = 0; updateLive(); }, next: () => { const b = ui.fb.querySelector('.ing-next'); if (b) b.click(); } };
   window.IK_LAB = api;
   return api;
 }
